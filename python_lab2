@@ -1,0 +1,71 @@
+def calc():
+    try:
+        a = float(input("Premier nombre : "))
+        b = float(input("Deuxième nombre : "))
+    except ValueError:
+        print("Erreur : veuillez entrer des nombres valides.")
+        return
+
+    op = input("Opération (+, -, *, /) : ").strip()
+    if op == "+":
+        res = a + b
+    elif op == "-":
+        res = a - b
+    elif op == "*":
+        res = a * b
+    elif op == "/":
+        if b == 0:
+            print("Erreur : division par zéro.")
+            return
+        res = a / b
+    else:
+        print("Erreur : opérateur invalide.")
+        return
+    print(f"{a} {op} {b} = {res}")
+
+
+def conversion():
+    choix = input("Sens (1: C -> F/K, 2: F -> C/K) : ").strip()
+    try:
+        val = float(input("Température : "))
+    except ValueError:
+        print("Erreur : valeur invalide.")
+        return
+
+    if choix == "2":
+        c = (val - 32) * 5 / 9
+        f = val
+    else:
+        c = val
+        f = c * 9 / 5 + 32
+
+    k = c + 273.15
+    print(f"{c}°C = {f}°F = {k}K")
+
+
+def analyse_texte():
+    texte = input("Entrez un mot ou une phrase : ")
+    print(f"Longueur : {len(texte)}")
+    print(f"Majuscules : {texte.upper()}")
+    print(f"Minuscules : {texte.lower()}")
+    print(f"Inversion : {texte[::-1]}")
+
+    nettoye = "".join(ch.lower() for ch in texte if ch.isalnum())
+    print(f"Palindrome : {nettoye == nettoye[::-1]}")
+
+    originale = texte
+    texte = texte.strip()
+    print(f"Originale : {originale!r} | Réaffectée : {texte!r}")
+
+
+print("1 - Calculatrice\n2 - Conversion\n3 - Analyse texte")
+choix = input("Choisir : ").strip()
+
+if choix == "1":
+    calc()
+elif choix == "2":
+    conversion()
+elif choix == "3":
+    analyse_texte()
+else:
+    print("Choix invalide.")
